@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>รายละเอียด</h4>
+<table class="table">
+  <tr><th>เลขที่</th><td>{{ doc.doc_number }}</td></tr>
+  <tr><th>วันที่</th><td>{{ doc.date }}</td></tr>
+  <tr><th>เรื่อง</th><td>{{ doc.subject }}</td></tr>
+  <tr><th>ไฟล์</th>
+    <td>
+      {% if doc.file %}
+        <a href="{% url 'download_document' doc.pk %}" class="btn btn-sm btn-outline-primary">ดาวน์โหลด</a>
+      {% else %} ไม่มีไฟล์ {% endif %}
+    </td>
+  </tr>
+</table>
+<form method="post" action="{% url 'delete_document' doc.pk %}">{% csrf_token %}
+  <a class="btn btn-secondary" href="{% url 'index' %}">กลับ</a>
+  <button class="btn btn-danger">ลบ</button>
+</form>
+{% endblock %}
